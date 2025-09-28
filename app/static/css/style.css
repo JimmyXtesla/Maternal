@@ -1,0 +1,27 @@
+/* app/static/css/style.css */
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border: none;
+    border-radius: 0.5rem;
+}
+
+.list-group-item-action:hover, .list-group-item-action:focus {
+    background-color: #e9ecef;
+}
+
+.navbar {
+    background-color: #0056b3 !important; /* A professional blue */
+}
+
+.btn-primary {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.btn-primary:hover {
+    background-color: #004494;
+    border-color: #004494;
+}

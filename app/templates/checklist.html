@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white">
+                <h4 class="mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Mandatory Communication Checklist</h4>
+            </div>
+            <div class="card-body p-4">
+                <p class="lead">For patient: <strong>{{ visit.patient.full_name }}</strong> on <strong>{{ visit.visit_date.strftime('%Y-%m-%d') }}</strong></p>
+                <p>Please confirm you have completed the following communication steps with the patient and/or their family.</p>
+                <hr>
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <fieldset class="form-group">
+                        <div class="form-check mb-3">
+                            {{ form.explanation_given(class="form-check-input") }}
+                            {{ form.explanation_given.label(class="form-check-label") }}
+                        </div>
+                        <div class="form-check mb-3">
+                            {{ form.management_plan_discussed(class="form-check-input") }}
+                            {{ form.management_plan_discussed.label(class="form-check-label") }}
+                        </div>
+                        <div class="form-check mb-3">
+                            {{ form.future_visits_outlined(class="form-check-input") }}
+                            {{ form.future_visits_outlined.label(class="form-check-label") }}
+                        </div>
+                        <div class="form-check mb-3 fw-bold">
+                            {{ form.teach_back_confirmed(class="form-check-input") }}
+                            {{ form.teach_back_confirmed.label(class="form-check-label") }}
+                        </div>
+                    </fieldset>
+                    <div class="form-group mt-4">
+                        {{ form.submit(class="btn btn-danger btn-lg w-100") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

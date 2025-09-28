@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4">
+    <a href="{{ url_for('main.dashboard') }}" class="btn btn-sm btn-outline-secondary mb-3"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+    <h2>Patient: {{ patient.full_name }}</h2>
+    <p class="text-muted">Date of Birth: {{ patient.date_of_birth.strftime('%B %d, %Y') }}</p>
+</div>
+
+<div class="row">
+    <!-- Add New Visit Section -->
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-plus-circle-fill"></i> Record New Visit</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ form.bp_systolic.label(class="form-label") }}
+                        {{ form.bp_systolic(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ form.bp_diastolic.label(class="form-label") }}
+                        {{ form.bp_diastolic(class="form-control") }}
+                    </div>
+                     <div class="mb-3">
+                        {{ form.heart_rate.label(class="form-label") }}
+                        {{ form.heart_rate(class="form-control") }}
+                    </div>
+                     <div class="mb-3">
+                        {{ form.notes.label(class="form-label") }}
+                        {{ form.notes(class="form-control", rows=3) }}
+                    </div>
+                    {{ form.submit(class="btn btn-primary w-100") }}
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visit History Section -->
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header">
+                <h5><i class="bi bi-clock-history"></i> Visit History</h5>
+            </div>
+            <div class="card-body">
+                {% if visits %}
+                    {% for visit in visits %}
+                        <div class="card mb-3 {% if visit.is_high_risk %}border-danger{% endif %}">
+                            <div class="card-body">
+                                <h5 class="card-title d-flex justify-content-between">
+                                    <span>Vitals on {{ visit.visit_date.strftime('%Y-%m-%d @ %H:%M') }}</span>
+                                    {% if visit.is_high_risk %}
+                                        <span class="badge bg-danger">HIGH RISK</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Routine</span>
+                                    {% endif %}
+                                </h5>
+                                <p class="card-text">
+                                    <strong>BP:</strong> {{ visit.bp_systolic }}/{{ visit.bp_diastolic }} mmHg | 
+                                    <strong>HR:</strong> {{ visit.heart_rate }} bpm
+                                </p>
+                                {% if visit.notes %}<p class="card-text"><small><strong>Notes:</strong> {{ visit.notes }}</small></p>{% endif %}
+                                
+                                {% if visit.is_high_risk %}
+                                    {% if visit.checklist %}
+                                    <div class="alert alert-success mt-2 mb-0">
+                                        <i class="bi bi-check-circle-fill"></i> Communication Checklist Completed.
+                                    </div>
+                                    {% else %}
+                                    <div class="alert alert-warning mt-2 mb-0">
+                                        <i class="bi bi-exclamation-triangle-fill"></i> Checklist Pending. 
+                                        <a href="{{ url_for('main.complete_checklist', visit_id=visit.id) }}">Complete Now</a>
+                                    </div>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                <p class="text-center text-muted">No visits recorded for this patient yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
